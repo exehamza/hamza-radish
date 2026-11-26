@@ -59,20 +59,21 @@ std::vector<std::string> parseResponseCommand(const std::string &input) {
 RedisCommandHandler::RedisCommandHandler() {}
 
 std::string RedisCommandHandler::processCommand(const std::string& commandLine) {
-    // Use RESP parser
     auto tokens = parseResponseCommand(commandLine);
-    if (tokens.empty()) return "- Error: Empty command.\r\n";
-    for (auto& t : tokens) {
-        std::cout << t << "\n";
+    if (tokens.empty()) return "-ERR Empty command\r\n";
+
+    std::cout << commandLine << std::endl;
+    for (const auto& t : tokens) {
+        std::cout << t << std::endl;
     }
 
     std::string cmd = tokens[0];
-    std::transform(cmd.begin(), cmd.end(), cmd.begin(), ::toupper);
-    std::ostringstream response;
+    std::transform(cmd.begin(), cmd.end(), cmd.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
 
-    // Connect to database
+    if (cmd == "PING") {
+        return "+PONG\r\n";
+    }
 
-    // Check commands
-
-    return response.str();
+    return "-ERR Unknown or unimplemented command '" + cmd + "'\r\n";
 }
