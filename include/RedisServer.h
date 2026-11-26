@@ -1,5 +1,5 @@
 #ifndef REDIS_SERVER_H
-#define REIDS_SERVER_H
+#define REDIS_SERVER_H
 #include <string>
 #include <atomic>
 
