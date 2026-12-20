@@ -5,6 +5,8 @@ my_redis_server
 *.d
 *.out
 *.exe
+*.my_rdb
+*.my_rdb.tmp
 
 # IDE and editor files (keep shared .vscode configs if desired)
 .vscode/*
