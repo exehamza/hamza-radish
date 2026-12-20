@@ -22,3 +22,7 @@ my_redis_server
 # OS metadata files
 .DS_Store
 Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
